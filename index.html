@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="MilSvzJoHWFEtBwKA0Uz4jFk87pS8uK1mw2ul44ZWfI" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Developer Tools — Token Counter, LLM Cost Calculator & More | TokenPulse</title>
+<meta name="description" content="Free browser-based tools for AI developers: token counter, LLM API cost calculator with the latest Dec 2026 models, llms.txt generator, RAG chunk visualizer, MCP config generator and AI crawler robots.txt generator. No sign-up, nothing uploaded.">
+<link rel="canonical" href="https://tokenpulse-tools.pages.dev/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TokenPulse">
+<meta property="og:title" content="Free AI Developer Tools — Token Counter, LLM Cost Calculator & More | TokenPulse">
+<meta property="og:description" content="Free browser-based tools for AI developers: token counter, LLM API cost calculator with the latest Dec 2026 models, llms.txt generator, RAG chunk visualizer, MCP config generator and AI crawler robots.txt generator. No sign-up, nothing uploaded.">
+<meta property="og:url" content="https://tokenpulse-tools.pages.dev/index.html">
+<meta property="og:image" content="https://tokenpulse-tools.pages.dev/brand/tokenpulse-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tokenpulse-tools.pages.dev/brand/tokenpulse-logo.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="brand/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="brand/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{var th=JSON.parse((localStorage.getItem('tokenpulse:theme')||localStorage.getItem('tokenkit:theme')));if(th)document.documentElement.setAttribute('data-theme',th);}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="index.html"><img class="logo-img" src="brand/favicon-180.png" alt="" width="34" height="34">Token<span>Pulse</span></a>
+<nav class="main" aria-label="Tools"><a href="index.html" aria-current="page">Home</a><a href="token-counter.html">Token Counter</a><a href="llm-cost-calculator.html">Cost Calculator</a><a href="llms-txt-generator.html">llms.txt</a><a href="rag-chunk-visualizer.html">RAG Chunks</a><a href="mcp-config-generator.html">MCP Config</a><a href="ai-crawler-robots-generator.html">AI Crawlers</a></nav>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark / light mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<span class="badge"><i></i>100% free · No sign-up · Runs in your browser</span>
+<h1>Ship AI features with <span class="grad">the right numbers</span></h1>
+<p>Count tokens, compare the latest model prices, generate llms.txt and MCP configs, and tune your RAG chunking — instantly, privately, and without creating an account.</p>
+<div class="searchbar">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+<input type="text" id="tool-search" placeholder="Search tools… try “cost”, “chunk”, “robots”" aria-label="Search tools">
+</div>
+<p class="search-hint">Star a tool to pin it here. Your favorites and recent tools are remembered on this device.</p>
+<div class="stats-row">
+<div class="stat-chip"><b>6</b><span>Free tools</span></div>
+<div class="stat-chip"><b>24</b><span>Latest models priced</span></div>
+<div class="stat-chip"><b>0</b><span>Uploads / tracking</span></div>
+<div class="stat-chip"><b>Dec 2026</b><span>Prices updated</span></div>
+</div>
+</div>
+<section id="recent-section" style="display:none">
+<div class="section-title"><h2>Your tools</h2><p>Favorites &amp; recently used</p></div>
+<div class="related" id="recent-row"></div>
+</section>
+<div class="section-title"><h2>All tools</h2><p>Everything runs client-side</p></div>
+<div class="grid" id="tool-grid"><article class="card" data-tool="token-counter" data-search="Token Counter live chat token meter chat with model exact tokens per message byok api key count tokens gpt claude gemini prompt length words characters reading time cost">
+<button class="fav-btn" type="button" data-fav="token-counter" aria-label="Favorite Token Counter"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button>
+<div class="icon i-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M12 4v16"/><path d="M9 20h6"/></svg></div>
+<h3><a href="token-counter.html">Live Chat Token Meter</a></h3>
+<p>Chat with a real model using your own API key and see exactly how many tokens each message uses — input, reply and cost per exchange, live. Paste-text counter included.</p>
+<div class="tags"><span class="tag">Exact usage</span><span class="tag">BYOK</span><span class="tag">Live</span></div>
+<a class="open" href="token-counter.html">Open tool →</a>
+</article><article class="card" data-tool="llm-cost-calculator" data-search="LLM API Cost Calculator llm api cost calculator price per million tokens compare gpt claude gemini grok deepseek mistral llama monthly spend">
+<button class="fav-btn" type="button" data-fav="llm-cost-calculator" aria-label="Favorite LLM API Cost Calculator"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button>
+<div class="icon i-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></div>
+<h3><a href="llm-cost-calculator.html">LLM API Cost Calculator</a></h3>
+<p>Compare 24 latest models side by side for your exact workload, sorted cheapest first. Prices editable.</p>
+<div class="tags"><span class="tag">Compare 24 models</span><span class="tag">Dec 2026 prices</span></div>
+<a class="open" href="llm-cost-calculator.html">Open tool →</a>
+</article><article class="card" data-tool="llms-txt-generator" data-search="llms.txt Generator llms.txt generator create llms txt file ai search seo markdown links">
+<button class="fav-btn" type="button" data-fav="llms-txt-generator" aria-label="Favorite llms.txt Generator"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button>
+<div class="icon i-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+<h3><a href="llms-txt-generator.html">llms.txt Generator</a></h3>
+<p>Build a valid llms.txt with dynamic sections and live preview so AI assistants find and cite your best pages.</p>
+<div class="tags"><span class="tag">SEO</span><span class="tag">AI search</span></div>
+<a class="open" href="llms-txt-generator.html">Open tool →</a>
+</article><article class="card" data-tool="rag-chunk-visualizer" data-search="RAG Chunk Visualizer rag chunk visualizer chunking overlap embeddings vector database document splitting langchain">
+<button class="fav-btn" type="button" data-fav="rag-chunk-visualizer" aria-label="Favorite RAG Chunk Visualizer"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button>
+<div class="icon i-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
+<h3><a href="rag-chunk-visualizer.html">RAG Chunk Visualizer</a></h3>
+<p>Drag the sliders and see exactly how your document splits into chunks, overlap highlighted, before you embed.</p>
+<div class="tags"><span class="tag">Embeddings</span><span class="tag">Sliders</span></div>
+<a class="open" href="rag-chunk-visualizer.html">Open tool →</a>
+</article><article class="card" data-tool="mcp-config-generator" data-search="MCP Config Generator mcp config generator mcpservers json claude desktop cursor model context protocol server">
+<button class="fav-btn" type="button" data-fav="mcp-config-generator" aria-label="Favorite MCP Config Generator"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button>
+<div class="icon i-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg></div>
+<h3><a href="mcp-config-generator.html">MCP Config Generator</a></h3>
+<p>Add multiple MCP servers and get a validated mcpServers JSON config for Claude Desktop or Cursor, copy-ready.</p>
+<div class="tags"><span class="tag">Claude Desktop</span><span class="tag">Cursor</span></div>
+<a class="open" href="mcp-config-generator.html">Open tool →</a>
+</article><article class="card" data-tool="ai-crawler-robots-generator" data-search="AI Crawler robots.txt Generator ai crawler robots.txt generator block gptbot claudebot google-extended perplexitybot ccbot training">
+<button class="fav-btn" type="button" data-fav="ai-crawler-robots-generator" aria-label="Favorite AI Crawler robots.txt Generator"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button>
+<div class="icon i-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/><path d="M9 18h6"/></svg></div>
+<h3><a href="ai-crawler-robots-generator.html">AI Crawler robots.txt Generator</a></h3>
+<p>One-click presets to allow or block GPTBot, ClaudeBot, Google-Extended and 9 more AI crawlers.</p>
+<div class="tags"><span class="tag">GPTBot</span><span class="tag">ClaudeBot</span><span class="tag">Presets</span></div>
+<a class="open" href="ai-crawler-robots-generator.html">Open tool →</a>
+</article></div>
+<p class="no-results" id="no-results">No tools match that search. Try “token”, “cost” or “config”.</p>
+<!-- AdSense slot: replace this placeholder div with your ad unit code after approval. -->
+<div class="ad-slot" aria-hidden="true">Advertisement</div>
+<div class="content">
+<h2>Why developers use TokenPulse</h2>
+<p>Building with large language models means constantly answering small, annoying questions: <strong>How many tokens is this prompt? What will 10,000 requests a day cost on the newest models? How will this document chunk before embedding?</strong> TokenPulse answers them in one click, with no account, no uploads and no tracking.</p>
+<p>Model prices cover the latest December 2026 lineups — <strong>GPT-6.3 Astra, Claude Opus &amp; Sonnet 5.6, Gemini 4 Carbon, Grok 4.7, DeepSeek V4, Mistral Large 4 and Meta's Muse / Llama 4</strong> — and every price is editable, because providers change them often.</p>
+<h2>Private by design</h2>
+<p>Every tool runs entirely in your browser. Sensitive prompts, documents and API configurations are never sent to a server, which also makes the tools instant — even on a slow connection.</p>
+</div>
+</main>
+<footer><div class="wrap">
+<div class="footer-grid">
+<div><a class="logo" href="index.html"><img class="logo-img" src="brand/favicon-180.png" alt="" width="34" height="34">Token<span>Pulse</span></a>
+<p>Free, private tools for people building with large language models. Everything runs in your browser — your text, prompts and configs never leave your device.</p></div>
+<div><h4>Tools</h4><ul><li><a href="token-counter.html">Token Counter</a></li><li><a href="llm-cost-calculator.html">LLM API Cost Calculator</a></li><li><a href="llms-txt-generator.html">llms.txt Generator</a></li></ul></div>
+<div><h4>More tools</h4><ul><li><a href="rag-chunk-visualizer.html">RAG Chunk Visualizer</a></li><li><a href="mcp-config-generator.html">MCP Config Generator</a></li><li><a href="ai-crawler-robots-generator.html">AI Crawler robots.txt Generator</a></li></ul></div>
+</div>
+<div class="footer-base"><span>© 2026 TokenPulse — free AI developer tools.</span>
+<span>Model prices last updated Dec 2026 — verify with provider.</span></div>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Chunk Visualizer — See How Your Text Splits for Embeddings | TokenPulse</title>
+<meta name="description" content="Free RAG chunk visualizer with live sliders. Paste a document, tune chunk size and overlap, and see exactly how it splits before embedding — with chunk count and token estimates.">
+<link rel="canonical" href="https://tokenpulse-tools.pages.dev/rag-chunk-visualizer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TokenPulse">
+<meta property="og:title" content="RAG Chunk Visualizer — See How Your Text Splits for Embeddings | TokenPulse">
+<meta property="og:description" content="Free RAG chunk visualizer with live sliders. Paste a document, tune chunk size and overlap, and see exactly how it splits before embedding — with chunk count and token estimates.">
+<meta property="og:url" content="https://tokenpulse-tools.pages.dev/rag-chunk-visualizer.html">
+<meta property="og:image" content="https://tokenpulse-tools.pages.dev/brand/tokenpulse-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tokenpulse-tools.pages.dev/brand/tokenpulse-logo.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="brand/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="brand/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{var th=JSON.parse((localStorage.getItem('tokenpulse:theme')||localStorage.getItem('tokenkit:theme')));if(th)document.documentElement.setAttribute('data-theme',th);}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tool="rag-chunk-visualizer">
+<header><div class="wrap nav">
+<a class="logo" href="index.html"><img class="logo-img" src="brand/favicon-180.png" alt="" width="34" height="34">Token<span>Pulse</span></a>
+<nav class="main" aria-label="Tools"><a href="index.html">Home</a><a href="token-counter.html">Token Counter</a><a href="llm-cost-calculator.html">Cost Calculator</a><a href="llms-txt-generator.html">llms.txt</a><a href="rag-chunk-visualizer.html" aria-current="page">RAG Chunks</a><a href="mcp-config-generator.html">MCP Config</a><a href="ai-crawler-robots-generator.html">AI Crawlers</a></nav>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark / light mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<main class="wrap">
+<div class="tool-hero">
+<div class="crumb"><a href="index.html">Home</a> / RAG Chunk Visualizer</div>
+<h1>RAG Chunk Visualizer</h1>
+<p>Paste a document, drag the chunk-size and overlap sliders, and see exactly how it splits before embedding — overlap highlighted, stats live.</p>
+</div>
+<section class="panel" aria-label="RAG chunk visualizer tool">
+<div class="field"><label for="rc-input">Your document text</label>
+<textarea id="rc-input" rows="7">Retrieval-augmented generation works by splitting documents into chunks, embedding each chunk into a vector, and storing those vectors in a database. When a user asks a question, the system embeds the question, finds the most similar chunks, and passes them to the language model as context. Chunk size matters a lot: chunks that are too small lose meaning, while chunks that are too large dilute the signal and waste context window. Overlap between consecutive chunks helps preserve sentences that would otherwise be cut in half at a boundary. A common starting point is 500 characters with 50 characters of overlap, then tuning from there based on retrieval quality.</textarea></div>
+<div class="row">
+<div class="field"><div class="range-head"><label for="rc-size">Chunk size</label><output id="rc-size-out">500 chars</output></div>
+<input type="range" id="rc-size" min="100" max="2000" step="50" value="500"></div>
+<div class="field"><div class="range-head"><label for="rc-overlap">Overlap</label><output id="rc-overlap-out">50 chars</output></div>
+<input type="range" id="rc-overlap" min="0" max="400" step="10" value="50"></div>
+</div>
+<div class="result-grid">
+<div class="result"><b id="rc-count">0</b><span>Chunks</span></div>
+<div class="result"><b id="rc-avg">0</b><span>Avg chars / chunk</span></div>
+<div class="result"><b id="rc-avg-tokens">0</b><span>Avg tokens / chunk</span></div>
+<div class="result"><b id="rc-tokens">0</b><span>Total tokens (est.)</span></div>
+</div>
+<label>Chunk preview</label>
+<pre class="output" id="rc-output" aria-live="polite"></pre>
+<div class="legend"><span><i style="background:rgba(157,107,255,.35)"></i>Chunk</span>
+<span><i style="background:rgba(45,212,191,.3)"></i>Next chunk</span>
+<span><i style="background:rgba(255,194,75,.55)"></i>Overlap region</span></div>
+</section>
+<!-- AdSense slot: replace this placeholder div with your ad unit code after approval. -->
+<div class="ad-slot" aria-hidden="true">Advertisement</div>
+<div class="content"><h2>How RAG chunking works</h2>
+<p>Before a document can be searched by meaning, it is split into <strong>chunks</strong>, each chunk is converted into an embedding vector, and the vectors are stored in a vector database. At query time the most similar chunks are retrieved and handed to the LLM as context. This visualizer uses the simplest and most common strategy — fixed-size character windows with overlap, the same approach as LangChain's <code>CharacterTextSplitter</code> basics.</p>
+<p><strong>Chunk size</strong> trades precision against context: small chunks (200–400 chars) retrieve precisely but may lack surrounding meaning; large chunks (1,000–2,000 chars) carry more context but match queries less sharply and cost more tokens per retrieval. <strong>Overlap</strong> (typically 10–20% of chunk size) repeats the tail of each chunk at the start of the next, so ideas crossing a boundary survive in at least one chunk.</p>
+<h2>Worked example</h2>
+<p>The sample text above is about 780 characters. At the default <strong>500-char chunks with 50-char overlap</strong> it becomes 2 chunks, with the middle 50 characters highlighted as overlap. Drag chunk size down to 200 and you get 5 chunks — notice how sentences get cut mid-thought, which is exactly what overlap is there to soften.</p>
+<h2>Frequently asked questions</h2><details class="faq"><summary>What chunk size should I start with?</summary><p>500 characters with 50 overlap is a sane default for general text. For dense technical docs try 800–1,000; for FAQs and short entries, 200–300 often retrieves better. Always evaluate with real queries.</p></details><details class="faq"><summary>Does overlap increase my embedding cost?</summary><p>Yes — overlapped text is embedded twice. 10% overlap means roughly 10% more vectors and storage, which is usually worth it for retrieval quality.</p></details><details class="faq"><summary>Characters or tokens for chunk size?</summary><p>Production splitters often measure in tokens because embedding models have token limits. The average-tokens stat above helps you translate: 500 chars is roughly 125 tokens.</p></details><details class="faq"><summary>Is my document uploaded?</summary><p>No. Chunking runs entirely in your browser, so confidential documents stay on your device.</p></details></div>
+<div class="content"><h2>Related tools</h2><div class="related"><a href="token-counter.html">Token Counter<small>Paste any text and watch tokens, words and reading time update live — plus what it costs on the latest models.</small></a><a href="llm-cost-calculator.html">LLM API Cost Calculator<small>Compare 24 latest models side by side for your exact workload, sorted cheapest first. Prices editable.</small></a><a href="llms-txt-generator.html">llms.txt Generator<small>Build a valid llms.txt with dynamic sections and live preview so AI assistants find and cite your best pages.</small></a></div></div>
+</main>
+<footer><div class="wrap">
+<div class="footer-grid">
+<div><a class="logo" href="index.html"><img class="logo-img" src="brand/favicon-180.png" alt="" width="34" height="34">Token<span>Pulse</span></a>
+<p>Free, private tools for people building with large language models. Everything runs in your browser — your text, prompts and configs never leave your device.</p></div>
+<div><h4>Tools</h4><ul><li><a href="token-counter.html">Token Counter</a></li><li><a href="llm-cost-calculator.html">LLM API Cost Calculator</a></li><li><a href="llms-txt-generator.html">llms.txt Generator</a></li></ul></div>
+<div><h4>More tools</h4><ul><li><a href="rag-chunk-visualizer.html">RAG Chunk Visualizer</a></li><li><a href="mcp-config-generator.html">MCP Config Generator</a></li><li><a href="ai-crawler-robots-generator.html">AI Crawler robots.txt Generator</a></li></ul></div>
+</div>
+<div class="footer-base"><span>© 2026 TokenPulse — free AI developer tools.</span>
+<span>Model prices last updated Dec 2026 — verify with provider.</span></div>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
