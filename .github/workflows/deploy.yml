@@ -1,0 +1,20 @@
+name: Deploy TokenPulse to Cloudflare Pages
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage site files
+        run: |
+          mkdir -p dist/brand
+          cp index.html token-counter.html llm-cost-calculator.html llms-txt-generator.html rag-chunk-visualizer.html mcp-config-generator.html ai-crawler-robots-generator.html style.css app.js sitemap.xml robots.txt favicon.ico dist/
+          cp brand/tokenpulse-logo.png brand/tokenpulse-logo.webp brand/favicon-16.png brand/favicon-32.png brand/favicon-48.png brand/favicon-180.png brand/favicon-512.png dist/brand/
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=tokenpulse-tools --branch=main
